@@ -4,13 +4,12 @@
 
 #define INPUT_FILE "input"
 #define INPUT_LIMIT 2048
-#define ID_SIZE 3
-#define ID_STRING_SIZE ID_SIZE + 1
+#define ID_SIZE 4
 
 
-void populate_ids(FILE * fp, char ids[][ID_STRING_SIZE]);
+void populate_ids(FILE * fp, char ids[][ID_SIZE]);
 
-void count_ids(char ids[][ID_STRING_SIZE], int counter[INPUT_LIMIT][2]);
+void count_ids(char ids[][ID_SIZE], int counter[INPUT_LIMIT][2]);
 
 void quicksort(int arr[][2], int size);
 
@@ -18,7 +17,7 @@ int atoi(char * string);
 
 int main() {
     FILE * fp = fopen(INPUT_FILE, "r");
-    char ids[INPUT_LIMIT][ID_STRING_SIZE] = {0};
+    char ids[INPUT_LIMIT][ID_SIZE] = {0};
 
     populate_ids(fp, ids);
     fclose(fp);
@@ -38,7 +37,7 @@ int main() {
 }
 
 
-void populate_ids(FILE * fp, char ids[][ID_STRING_SIZE]) {
+void populate_ids(FILE * fp, char ids[][ID_SIZE]) {
     char id[ID_SIZE] = {0};
     int character;
     int i = 0;
@@ -47,14 +46,14 @@ void populate_ids(FILE * fp, char ids[][ID_STRING_SIZE]) {
         if (character == '\n') {
             id[j] = '\0';
             j = 0;
-            strncpy(ids[i++], id, ID_STRING_SIZE);
+            strncpy(ids[i++], id, ID_SIZE);
             continue;
         }
         id[j++] = character;
     }
 }
 
-void count_ids(char ids[][ID_STRING_SIZE], int counter[INPUT_LIMIT][2]) {
+void count_ids(char ids[][ID_SIZE], int counter[INPUT_LIMIT][2]) {
     for (int i = 0; i < INPUT_LIMIT; i++) {
         int id = atoi(ids[i]);
         int tuple[2] = {id, 1};
