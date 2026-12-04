@@ -1,10 +1,9 @@
 #include <stdio.h>
 
 #define INPUT_FILE "input"
-
 #define GRID_SIZE 142
-
 #define MAX_TREES GRID_SIZE * GRID_SIZE
+
 
 typedef struct {
     int row;
@@ -179,10 +178,6 @@ int power(int base, int n) {
         p = base * p;
 
     return p;
-}
-
-int manhattan_distance(Tree a, Tree b) {
-    return abs(b.row - a.row) + abs(b.col - a.col);
 }
 
 int euclidean_distance(Tree a, Tree b) {
