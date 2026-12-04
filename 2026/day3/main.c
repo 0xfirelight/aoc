@@ -4,7 +4,6 @@
 #define GRID_SIZE 142
 #define MAX_TREES GRID_SIZE * GRID_SIZE
 
-
 typedef struct {
     int row;
     int col;
