@@ -136,26 +136,27 @@ int count_squares_pt2() {
             Tree second_tree = trees[j];
             if (second_tree.row == -1) continue;
 
-            int distance_to_first = euclidean_distance(second_tree, tree);
+            int d_second_to_first = euclidean_distance(second_tree, tree);
 
             for (int k = j+1; k < MAX_TREES; k++) {
                 Tree third_tree = trees[k];
                 if (third_tree.row == -1) continue;
 
-                int distance_third_to_first = euclidean_distance(third_tree, tree);
-                if (distance_third_to_first == distance_to_first) {
+                int d_third_to_first = euclidean_distance(third_tree, tree);
+
+                if (d_third_to_first == d_second_to_first) {
                     for (int l = k+1; l < MAX_TREES; l++) {
                         Tree fourth_tree = trees[l];
                         if (fourth_tree.row == -1) continue;
 
-                        int distance_third_to_second = euclidean_distance(third_tree, second_tree);
-                        int distance_fourth_to_third = euclidean_distance(fourth_tree, third_tree);
-                        int distance_fourth_to_second = euclidean_distance(fourth_tree, second_tree);
-                        int distance_fourth_to_first = euclidean_distance(fourth_tree, tree);
+                        int d_fourth_to_third = euclidean_distance(fourth_tree, third_tree);
+                        int d_fourth_to_second = euclidean_distance(fourth_tree, second_tree);
+                        int d_fourth_to_first = euclidean_distance(fourth_tree, tree); // diagonal
+                        int d_third_to_second = euclidean_distance(third_tree, second_tree); // diagonal
 
-                        if (distance_fourth_to_second == distance_fourth_to_third
-                            && distance_fourth_to_first == 2 * distance_to_first
-                            && distance_third_to_second == 2 * distance_to_first
+                        if (d_fourth_to_second == d_fourth_to_third
+                            && d_fourth_to_first == 2 * d_second_to_first
+                            && d_third_to_second == 2 * d_second_to_first
                         )
                             total_squares++;
                     }
@@ -173,7 +174,6 @@ int abs(int x) {
 
 int power(int base, int n) {
     int p;
-
     for (p = 1; n > 0; n--)
         p = base * p;
 
